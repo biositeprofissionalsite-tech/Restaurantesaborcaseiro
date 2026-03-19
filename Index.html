@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabor Caseiro | Restaurante e Self-Service</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-light: #f1d592;
+            --dark-bg: #0a0a0a;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --text-color: #e0e0e0;
+            --accent-glow: rgba(212, 175, 55, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            justify-content: center;
+            /* Gradiente que simula a iluminação da logo original */
+            background: radial-gradient(circle at top, #1a1a1a 0%, #000 100%);
+            min-height: 100vh;
+        }
+
+        .mobile-container {
+            width: 100%;
+            max-width: 480px;
+            padding: 20px;
+            padding-bottom: 100px; /* Espaço para a barra fixa se necessário */
+        }
+
+        /* Header e Logo */
+        header {
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .logo-placeholder {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            background: url('sua-logo-aqui.png') center/cover; /* Substitua pelo arquivo da logo */
+            box-shadow: 0 0 30px var(--accent-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .logo-placeholder::after {
+            content: '';
+            position: absolute;
+            top: -5px; bottom: -5px; left: -5px; right: -5px;
+            border: 1px solid var(--gold-light);
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+
+        .brand-title {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            margin-top: 20px;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .brand-subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            color: var(--gold-light);
+            letter-spacing: 3px;
+            opacity: 0.8;
+        }
+
+        /* Seções de Card */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 25px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        h2.section-title {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .history-text {
+            line-height: 1.7;
+            font-weight: 300;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #ccc;
+        }
+
+        /* Galeria de Pratos Reais */
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .food-card {
+            text-align: center;
+        }
+
+        .food-image {
+            width: 100%;
+            aspect-ratio: 1/1;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            object-fit: cover;
+            margin-bottom: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .food-card span {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            letter-spacing: 1px;
+        }
+
+        /* Contatos */
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .contact-icon {
+            color: var(--gold);
+            font-size: 1.2rem;
+            width: 25px;
+        }
+
+        /* Botões de Ação */
+        .action-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 10px;
+        }
+
+        .btn-main {
+            flex: 1;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            font-size: 0.8rem;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #d4af37 0%, #8a6d1d 100%);
+            color: #000;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            background: transparent;
+        }
+
+        .btn-main:active {
+            transform: scale(0.95);
+        }
+
+        /* Footer simples */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.7rem;
+            color: #555;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="mobile-container">
+        
+        <header>
+            <div class="logo-placeholder">
+                <span style="color:var(--gold); font-family:'Cinzel';">LOGO</span>
+            </div>
+            <h1 class="brand-title">Sabor Caseiro</h1>
+            <p class="brand-subtitle">Restaurante e Self-Service</p>
+        </header>
+
+        <section class="card">
+            <h2 class="section-title">Nossa História e Sabor</h2>
+            <p class="history-text">
+                O <strong>Sabor Caseiro</strong> traz a tradição da culinária afetiva com um toque de elegância. 
+                Ingredientes selecionados para proporcionar a melhor experiência de buffet da região.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">Nossos Pratos</h2>
+            <div class="food-grid">
+                <div class="food-card">
+                    <img src="https://via.placeholder.com/150/222/d4af37?text=Feijoada" alt="Feijoada" class="food-image">
+                    <span>Feijoada</span>
+                </div>
+                <div class="food-card">
+                    <img src="https://via.placeholder.com/150/222/d4af37?text=Grelhados" alt="Grelhados" class="food-image">
+                    <span>Grelhados</span>
+                </div>
+                <div class="food-card">
+                    <img src="https://via.placeholder.com/150/222/d4af37?text=Buffet" alt="Buffet" class="food-image">
+                    <span>Buffet</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">Onde Estamos</h2>
+            <ul class="contact-info">
+                <li class="contact-item">
+                    <span class="contact-icon">📍</span>
+                    <div>Shin CA 2, Bloco L, Lote 15, Loja 10<br><small>Lago Norte, Brasília</small></div>
+                </li>
+                <li class="contact-item">
+                    <span class="contact-icon">📱</span>
+                    <div>WhatsApp: (61) 99156-9744</div>
+                </li>
+                <li class="contact-item">
+                    <span class="contact-icon">📞</span>
+                    <div>Fixo: (61) 3468-2444</div>
+                </li>
+            </ul>
+        </section>
+
+        <div class="action-group">
+            <a href="https://wa.me/5561991569744" class="btn-main btn-gold">
+                <span>💬 Pedir Agora</span>
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Shin+CA+2+Bloco+L+Lote+15+Loja+10+Lago+Norte" target="_blank" class="btn-main btn-outline">
+                <span>📍 Localização</span>
+            </a>
+        </div>
+
+        <footer>
+            &copy; 2026 Sabor Caseiro. Desenvolvido com Excelência.
+        </footer>
+
+    </main>
+
+</body>
+</html>
